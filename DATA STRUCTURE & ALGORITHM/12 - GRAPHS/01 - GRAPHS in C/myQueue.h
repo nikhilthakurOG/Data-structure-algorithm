@@ -1,0 +1,60 @@
+#ifndef myQueue_h
+#define myQueue_h
+#include <stdlib.h>
+
+// Node Structure
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+// function to Insert in Queue
+void Enqueue(int x)
+{
+    struct Node *temp;
+    temp = (struct Node *)malloc(sizeof(struct Node));
+    if(temp == NULL)
+        printf("Queue is Full\n");
+    else
+    {
+        temp->data = x;
+        temp->next = NULL;
+        if(front == NULL)
+            front = rear = temp;
+        else
+        {
+            rear->next = temp;
+            rear = temp;
+        }
+    }
+}
+
+// function to Delete from Queue
+int Dequeue()
+{
+    int x = -1;
+
+    if(front == NULL)
+        printf("Queue is Empty\n");
+    else
+    {
+        struct Node *temp = front;
+        x = front->data;
+        front = front->next;
+        free(temp);
+    }
+
+    return x;
+}
+
+// function to check if Queue is Empty or not
+int isEmpty()
+{
+    return front == NULL;
+}
+
+#endif /* myQueue_h */
